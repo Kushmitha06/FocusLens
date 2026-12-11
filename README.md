@@ -265,13 +265,35 @@ From the project root, initialize the database schema:
 mysql -u root -p focuslens < database/schema.sql
 ```
 
-Create a local backend `.env` file using the environment
-variable names required by `backend/app.py`.
 
-Configure the database connection and application
-secret using your own local credentials.
+### Environment Configuration
 
-Never commit the actual `.env` file.
+Copy the provided environment template on a fresh installation:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Open `backend/.env` and configure the following variables:
+
+| Variable | Description |
+|---|---|
+| DB_HOST | MySQL server hostname |
+| DB_USER | MySQL username |
+| DB_PASSWORD | MySQL password |
+| DB_NAME | Database name (focuslens) |
+| SECRET_KEY | Flask application secret |
+
+Generate a secure secret key using:
+
+```bash
+python3 -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Use the generated value for SECRET_KEY in your local .env file.
+
+Never commit your actual .env file to version control.
+
 
 ### 3. Backend Setup
 

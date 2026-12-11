@@ -26,3 +26,5 @@ dist/
 
 # Logs
 *.log
+# Private database screenshots
+/documentation/screenshots/13.*

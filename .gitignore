@@ -1,0 +1,28 @@
+
+backend/.env
+backend/venv/
+__pycache__/
+# Dependencies
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+
+# Sensitive credentials
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Production build
+dist/
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log

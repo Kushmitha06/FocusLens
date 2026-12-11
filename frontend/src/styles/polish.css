@@ -1,0 +1,253 @@
+
+/* FOCUSLENS - FINAL UI POLISH */
+
+/* Smooth interactions */
+
+button,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+input,
+select {
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+/* Card interactions */
+
+.app-layout .stat-card,
+.app-layout .analytics-stat {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+@media (hover: hover) {
+  .app-layout .stat-card:hover,
+  .app-layout .analytics-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(80, 55, 150, .08);
+  }
+
+  .dark-mode .stat-card:hover,
+  .dark-mode .analytics-stat:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+  }
+}
+
+button:not(:disabled):active {
+  transform: scale(.98);
+}
+
+/* Keyboard accessibility */
+
+.app-layout button:focus-visible,
+.app-layout a:focus-visible,
+.app-layout input:focus-visible,
+.app-layout select:focus-visible,
+.app-layout summary:focus-visible,
+.auth-layout button:focus-visible {
+  outline: 3px solid #7655d6;
+  outline-offset: 3px;
+}
+
+.dark-mode button:focus-visible,
+.dark-mode a:focus-visible,
+.dark-mode input:focus-visible,
+.dark-mode select:focus-visible,
+.dark-mode summary:focus-visible {
+  outline-color: #c4b5fd;
+}
+
+/* Better readability */
+
+.app-layout .muted,
+.app-layout .summary-note,
+.app-layout .goal-message {
+  line-height: 1.7;
+}
+
+.app-layout .panel {
+  min-width: 0;
+}
+
+.app-layout .focus-primary,
+.app-layout .focus-secondary,
+.app-layout .theme-toggle,
+.app-layout .logout-button,
+.app-layout .immersive-toggle {
+  min-height: 44px;
+}
+
+.app-layout .nav-item {
+  min-height: 44px;
+}
+
+/* Custom scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c4b5fd transparent;
+}
+
+.dark-mode,
+.dark-mode * {
+  scrollbar-color: #59487c transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 10px;
+}
+
+.dark-mode *::-webkit-scrollbar-thumb {
+  background: #59487c;
+}
+
+/* Selection styling */
+
+::selection {
+  background: #ddd3fa;
+  color: #392371;
+}
+
+.dark-mode ::selection {
+  background: #6341c5;
+  color: white;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .app-layout .sidebar {
+    position: static;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .app-layout .sidebar-footer {
+    display: none;
+  }
+
+  .app-layout .main-content {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    padding: 20px 16px;
+  }
+
+  .app-layout .topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .app-layout .account-controls {
+    flex-wrap: wrap;
+  }
+
+  .app-layout .analytics-grid,
+  .app-layout .goals-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-layout .analytics-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .app-layout .stats-grid,
+  .app-layout .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-layout .history-toolbar {
+    flex-direction: column;
+  }
+
+  .app-layout .history-search {
+    min-width: 0;
+  }
+
+  .app-layout .activity-chart {
+    height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .app-layout .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-layout .panel {
+    padding: 18px;
+  }
+
+  .app-layout .session-metrics {
+    gap: 7px;
+  }
+
+  .app-layout .session-metrics h2 {
+    font-size: 18px;
+  }
+
+  .app-layout .distraction-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .app-layout .breakdown-legend {
+    flex-direction: column;
+  }
+
+  .app-layout .insight-detail {
+    flex-wrap: wrap;
+  }
+
+  .app-layout .theme-toggle,
+  .app-layout .logout-button {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

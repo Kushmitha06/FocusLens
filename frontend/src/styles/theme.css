@@ -1,0 +1,269 @@
+
+/* THEME SWITCH */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid #eaeaf1;
+  background: white;
+  color: #6341c5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme-toggle:hover {
+  background: #ede9fc;
+}
+
+/* DARK MODE */
+
+.dark-mode {
+  --focus-track: #35324a;
+  background: #11111b;
+  color: #f1f0fa;
+  color-scheme: dark;
+}
+
+.dark-mode .sidebar,
+.dark-mode .panel,
+.dark-mode .stat-card {
+  background: #1c1c2b;
+  border-color: #303044;
+}
+
+.dark-mode .brand h2 span,
+.dark-mode .score-display,
+.dark-mode .history-score,
+.dark-mode .history-expand,
+.dark-mode .chart-details summary,
+.dark-mode .goal-progress-label strong,
+.dark-mode .goal-ring-inner {
+  color: #c4b5fd;
+}
+
+.dark-mode .muted,
+.dark-mode .eyebrow,
+.dark-mode .nav-label,
+.dark-mode .nav-item,
+.dark-mode .stat-card p,
+.dark-mode .footer,
+.dark-mode .brand small,
+.dark-mode .section-heading p,
+.dark-mode .account-name small,
+.dark-mode .analytics-heading > p:last-child,
+.dark-mode .analytics-stat p,
+.dark-mode .chart-details,
+.dark-mode .legend-row,
+.dark-mode .doughnut-center small,
+.dark-mode .goal-message,
+.dark-mode .goal-progress-label,
+.dark-mode .goal-ring-inner p,
+.dark-mode .history-title p,
+.dark-mode .history-title small,
+.dark-mode .history-duration small,
+.dark-mode .summary-note,
+.dark-mode .distraction-count,
+.dark-mode .live-metrics,
+.dark-mode .timer-inner small,
+.dark-mode .session-metrics small {
+  color: #b0aec4;
+}
+
+.dark-mode .nav-item.active,
+.dark-mode .nav-item:hover,
+.dark-mode .sidebar-footer,
+.dark-mode .goal-tip,
+.dark-mode .avatar {
+  background: #34294e;
+  color: #d4c5ff;
+}
+
+.dark-mode .empty-state h4,
+.dark-mode .legend-row strong,
+.dark-mode .history-distraction strong {
+  color: #f1f0fa;
+}
+
+.dark-mode .empty-state p,
+.dark-mode .history-distraction {
+  color: #b0aec4;
+}
+
+.dark-mode .empty-state,
+.dark-mode .timer-inner p {
+  color: #c4b5fd;
+}
+
+.dark-mode .timer-inner,
+.dark-mode .goal-ring-inner,
+.dark-mode .session-metrics div {
+  background: #262437;
+}
+
+.dark-mode .setup-icon,
+.dark-mode .stat-icon.purple {
+  background: #34294e;
+  color: #c4b5fd;
+}
+
+.dark-mode .stat-icon.green,
+.dark-mode .summary-icon,
+.dark-mode .goal-success,
+.dark-mode .score-pill,
+.dark-mode .timer-status.focus {
+  background: #163b34;
+  color: #6ee7b7;
+}
+
+.dark-mode .stat-icon.orange,
+.dark-mode .timer-status.distraction {
+  background: #44321e;
+  color: #fcd34d;
+}
+
+.dark-mode .stat-icon.pink {
+  background: #44263c;
+  color: #f9a8d4;
+}
+
+.dark-mode .timer-status.paused {
+  background: #353447;
+  color: #d6d3e4;
+}
+
+.dark-mode .theme-toggle,
+.dark-mode .logout-button,
+.dark-mode .focus-secondary,
+.dark-mode .goal-options button,
+.dark-mode .duration-options button {
+  background: #262437;
+  border-color: #424057;
+  color: #d4c5ff;
+}
+
+.dark-mode .theme-toggle:hover,
+.dark-mode .logout-button:hover,
+.dark-mode .focus-secondary:hover {
+  background: #34294e;
+}
+
+.dark-mode .goal-options button.selected,
+.dark-mode .duration-options button.selected,
+.dark-mode .distraction-grid button {
+  background: #34294e;
+  color: #d4c5ff;
+  border-color: #59487c;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode .history-search {
+  background: #222231;
+  border-color: #424057;
+  color: #f1f0fa;
+}
+
+.dark-mode input::placeholder {
+  color: #a5a3ba;
+}
+
+.dark-mode .history-search input {
+  background: transparent;
+}
+
+.dark-mode .insight-panel {
+  background: #29233e;
+  border-color: #42365c;
+}
+
+.dark-mode .insight-icon {
+  background: #34294e;
+  color: #c4b5fd;
+}
+
+.dark-mode .insight-panel h3 {
+  color: #d4c5ff;
+}
+
+.dark-mode .insight-panel p,
+.dark-mode .insight-panel small {
+  color: #b0aec4;
+}
+
+.dark-mode .analytics-table th {
+  background: #262437;
+  color: #b0aec4;
+}
+
+.dark-mode .analytics-table td {
+  border-color: #303044;
+  color: #f1f0fa;
+}
+
+.dark-mode .history-session,
+.dark-mode .history-details,
+.dark-mode .history-distraction {
+  border-color: #303044;
+}
+
+.dark-mode .history-session summary:hover {
+  background: #262437;
+}
+
+.dark-mode .goal-progress-track {
+  background: #35324a;
+}
+
+.dark-mode .auth-error {
+  background: #442631;
+  border-color: #75404e;
+  color: #fecaca;
+}
+
+.dark-mode .goal-achieved {
+  color: #6ee7b7;
+}
+
+.dark-mode button:focus-visible {
+  outline-color: #c4b5fd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout,
+  .sidebar,
+  .panel,
+  .stat-card {
+    transition:
+      background-color .25s ease,
+      color .25s ease,
+      border-color .25s ease;
+  }
+}
+/* DARK MODE FORM CORRECTIONS */
+
+.dark-mode .session-setup input,
+.dark-mode .goal-settings input,
+.dark-mode .history-toolbar select {
+  background: #222231;
+  border-color: #424057;
+  color: #f1f0fa;
+  color-scheme: dark;
+}
+
+.dark-mode .session-setup input::placeholder {
+  color: #b0aec4;
+}
+
+.dark-mode .history-toolbar select option {
+  background: #222231;
+  color: #f1f0fa;
+}
+
+.dark-mode .history-search input {
+  color: #f1f0fa;
+  background: transparent;
+}

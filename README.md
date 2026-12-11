@@ -1,207 +1,351 @@
 
+<div align="center">
+
 # FocusLens
+
 ### Find your focus. Make every minute count.
 
-## About the Project
+A full-stack study productivity and focus tracking web
+application designed to help students understand their
+distractions, develop better study habits and make
+every study session meaningful.
 
-FocusLens is a student-centered productivity and distraction
-tracking web application developed as a Human-Computer
-Interaction (HCI) project.
+![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Backend-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST_API-000000?logo=flask)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white)
+![HCI](https://img.shields.io/badge/HCI-User_Centered_Design-7655D6)
 
-The application helps students monitor their study sessions,
-identify distractions, understand their study habits and
-improve their productivity through personalized insights.
+</div>
 
-FocusLens emphasizes simplicity, usability, accessibility
-and user-centered design.
+---
 
-## Problem Statement
+## Overview
 
-Students often struggle to maintain concentration while
-studying due to distractions such as mobile phones,
-social media, conversations and mind wandering.
+FocusLens is a student-centered productivity application
+that combines study session management, distraction
+tracking, visual analytics and personalized insights
+within a single interactive platform.
 
-Traditional study timers measure time but do not always
-help students understand what interrupts their focus.
+Unlike conventional study timers, FocusLens helps students
+understand not only how long they study but also what
+interrupts their concentration.
 
-FocusLens addresses this problem through self-reported
-distraction tracking and meaningful visual feedback.
+The project demonstrates the practical application of
+Human-Computer Interaction principles alongside
+full-stack web development.
 
-## Objectives
+## Application Preview
 
-- Help students manage study sessions effectively.
-- Identify common distractions.
-- Improve awareness of personal study habits.
-- Reduce unnecessary cognitive load.
-- Encourage consistent study routines.
-- Provide an accessible and user-friendly interface.
+![FocusLens Dashboard](documentation/screenshots/03_Dashboard_Light.png)
 
-## Features
+## Key Features
 
-- User registration and authentication
-- Personalized student dashboard
-- Customizable study timer
-- Pause and resume functionality
-- Real-time manual distraction tracking
-- Focus score calculation
-- Enhanced session summaries
-- Personalized study recommendations
-- Interactive analytics and charts
-- Subject-wise performance analysis
-- Weekly study goals
-- Searchable study history
-- Light and dark modes
-- Immersive focus mode
-- Responsive interface
-- Persistent database storage
+| Feature | Description |
+|---|---|
+| Authentication | User registration, login and personalized accounts |
+| Focus Timer | Customizable study sessions with pause and resume controls |
+| Distraction Tracking | Record interruptions and their duration |
+| Focus Score | Calculate the percentage of focused study time |
+| Session Summary | Detailed feedback after completing a study session |
+| Analytics | Interactive charts and subject-wise performance |
+| Personalized Insights | Rule-based recommendations using distraction patterns |
+| Weekly Goals | Set focused study targets and monitor progress |
+| Study History | Search and review completed sessions |
+| Dark Mode | Switch between light and dark themes |
+| Immersive Mode | Minimize unnecessary interface elements |
+| Responsive Design | Adapt the interface to different screen sizes |
+| Data Persistence | Store completed sessions and goals in MySQL |
+
+## Screenshots
+
+### Authentication
+
+| Registration | Login |
+|---|---|
+| ![Registration](documentation/screenshots/01_Registration.png) | ![Login](documentation/screenshots/02_Login.png) |
+
+### Light and Dark Modes
+
+| Light Mode | Dark Mode |
+|---|---|
+| ![Light](documentation/screenshots/03_Dashboard_Light.png) | ![Dark](documentation/screenshots/04_Dashboard_Dark.png) |
+
+### Study Session Management
+
+| Session Setup | Live Focus Timer |
+|---|---|
+| ![Setup](documentation/screenshots/05_Focus_Room.png) | ![Timer](documentation/screenshots/06_Live_Timer.png) |
+
+### Distraction Tracking and Immersive Mode
+
+| Distraction Tracking | Immersive Mode |
+|---|---|
+| ![Distractions](documentation/screenshots/07_Distraction_Tracking.png) | ![Immersive](documentation/screenshots/08_Immersive_Mode.png) |
+
+### Intelligent Session Insights
+
+![Session Summary](documentation/screenshots/09_Session_Summary.png)
+
+### Analytics
+
+![Analytics](documentation/screenshots/10_Analytics.png)
+
+### Goals and Study History
+
+| Weekly Goals | Study History |
+|---|---|
+| ![Goals](documentation/screenshots/11_Weekly_Goals.png) | ![History](documentation/screenshots/12_Study_History.png) |
+
+### Responsive Interface
+
+<img src="documentation/screenshots/14_Mobile_Interface.png" width="650" alt="Responsive interface preview">
+
+---
 
 ## Technology Stack
 
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- HTML and CSS
-- Chart.js
-- Lucide React
-
-### Backend
-- Python
-- Flask
-- REST APIs
-
-### Database
-- MySQL
-
-### Development Tools
-- Visual Studio Code
-- Terminal
-- Google Chrome
-
-## HCI Principles Implemented
-
-- User-Centered Design
-- Visibility of System Status
-- Consistency and Standards
-- User Control and Freedom
-- Immediate Feedback
-- Error Prevention and Recovery
-- Cognitive Load Reduction
-- Accessibility and Flexibility
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Backend | Python, Flask |
+| Database | MySQL |
+| Data Visualization | Chart.js |
+| Icons | Lucide React |
+| Build Tool | Vite |
+| Version Control | Git and GitHub |
+| Architecture | Client-server architecture and REST APIs |
 
 ## System Architecture
 
-User interacts with the React frontend.
+```mermaid
+flowchart TD
+    A[Student] <--> B[React Frontend]
+    B <-->|REST API / JSON| C[Flask Backend]
+    C <-->|SQL Queries| D[(MySQL Database)]
+    B <--> E[Browser Local Storage]
+```
 
-The frontend communicates with the Flask backend
-through REST APIs.
+The React frontend handles user interactions, timer
+management and visualization.
 
-The Flask backend processes requests and stores
-or retrieves information from the MySQL database.
+The Flask backend handles authentication, request
+validation, session processing and database operations.
+
+MySQL stores user accounts, completed study sessions,
+distraction records and weekly goals.
+
+Browser local storage preserves active session information
+and interface preferences.
+
+## Application Workflow
+
+```mermaid
+flowchart TD
+    A[Login or Register] --> B[Dashboard]
+    B --> C[Create Study Session]
+    C --> D[Start Focus Timer]
+    D --> E{Distraction occurs?}
+    E -->|Yes| F[Record Distraction]
+    F --> G[Return to Focus]
+    G --> D
+    E -->|No| H{End Session?}
+    H -->|No| D
+    H -->|Yes| I[Save Session]
+    I --> J[View Session Summary]
+    J --> K[Analyze Study Performance]
+    K --> L[Set Weekly Goals]
+```
 
 ## Focus Score Calculation
 
-Focus Score (%) =
-(Focused Time / Total Active Study Time) x 100
+The focus score measures the proportion of active
+study time spent focusing.
+
+**Focus Score = (Focused Time / Total Active Study Time) × 100**
+
+For example:
+
+- Total active study time: 60 minutes
+- Distraction time: 7 minutes
+- Focused time: 53 minutes
+- Focus score: 88.3%
 
 Paused time is excluded from the calculation.
 
-The score is based on manually reported distractions
-and is not an objective measurement of human attention.
+The focus score is a self-reported productivity
+indicator, not a scientific measurement of attention.
 
-## Database Tables
+## Database Design
 
-- users
-- study_sessions
-- distractions
-- weekly_goals
+```mermaid
+erDiagram
+    USERS ||--o{ STUDY_SESSIONS : completes
+    USERS ||--o| WEEKLY_GOALS : sets
+    STUDY_SESSIONS ||--o{ DISTRACTIONS : contains
+```
+
+| Table | Purpose |
+|---|---|
+| users | Stores user accounts and password hashes |
+| study_sessions | Stores completed study sessions |
+| distractions | Stores distraction categories and durations |
+| weekly_goals | Stores individual weekly study targets |
+
+## HCI Principles
+
+FocusLens incorporates the following Human-Computer
+Interaction principles:
+
+- **Visibility of system status:** Live timer and session indicators.
+- **User control and freedom:** Pause, resume and end sessions.
+- **Recognition rather than recall:** Predefined distraction categories.
+- **Consistency:** Uniform navigation and visual elements.
+- **Immediate feedback:** Focus scores and session summaries.
+- **Error prevention:** Input validation and confirmation messages.
+- **Cognitive load reduction:** Minimalist and immersive interfaces.
+- **Accessibility:** Keyboard focus indicators, theme preferences and responsive layouts.
 
 ## Project Structure
 
-    FocusLens/
-    |-- frontend/
-    |-- backend/
-    |-- database/
-    |-- documentation/
-    |   |-- screenshots/
-    |-- README.md
+```text
+FocusLens/
+├── backend/
+│   ├── app.py
+│   └── requirements.txt
+├── database/
+│   └── schema.sql
+├── documentation/
+│   └── screenshots/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── utils/
+│   │   └── App.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+└── README.md
+```
 
-## Running the Project
+## Getting Started
 
 ### Prerequisites
 
 - Node.js and npm
-- Python
-- MySQL
+- Python 3
+- MySQL Server
+- Git
 
-### Database Setup
+### 1. Clone the Repository
 
-Create the focuslens database and initialize it using
-the SQL statements in database/schema.sql.
+```bash
+git clone https://github.com/Kushmitha06/FocusLens.git
+cd FocusLens
+```
 
-Configure the backend environment variables with
-the appropriate database credentials.
+Access permission is required while the repository
+is private.
 
-### Start the Backend
+### 2. Database Setup
 
-Open a terminal in the backend directory.
+Start MySQL and create the database:
 
-Activate the Python virtual environment, if applicable.
+```sql
+CREATE DATABASE IF NOT EXISTS focuslens;
+```
 
-Run:
+From the project root, initialize the database schema:
 
-    python app.py
+```bash
+mysql -u root -p focuslens < database/schema.sql
+```
 
-Backend URL: http://127.0.0.1:5001
+Create a local backend `.env` file using the environment
+variable names required by `backend/app.py`.
 
-### Start the Frontend
+Configure the database connection and application
+secret using your own local credentials.
 
-Open another terminal in the frontend directory.
+Never commit the actual `.env` file.
 
-Run:
+### 3. Backend Setup
 
-    npm install
-    npm run dev
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
 
-Frontend URL: http://localhost:5173
+Backend: http://127.0.0.1:5001
 
-## Screenshots
+### 4. Frontend Setup
 
-Application screenshots are available in:
+Open a separate terminal from the project root:
 
-documentation/screenshots/
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Limitations
+Frontend: http://localhost:5173
 
-- Distractions are manually recorded by the user.
-- Focus scores depend on accurate user input.
-- Recommendations are generated using rule-based logic.
-- The current application runs in a local development
-  environment.
+### 5. Access the Application
+
+Open the frontend URL in your browser, create an
+account and begin your first focus session.
+
+## Privacy and Security
+
+- Passwords are stored as hashes.
+- Study records are associated with individual user accounts.
+- Database credentials are excluded from version control.
+- Distractions are recorded voluntarily by the user.
+- No webcam monitoring or facial recognition is used.
+- The current implementation is intended for local development.
+
+## Current Limitations
+
+- Distraction tracking depends on user input.
+- Recommendations are rule-based rather than AI-generated.
+- Focus scores do not objectively measure concentration.
+- Production deployment has not yet been implemented.
 
 ## Future Enhancements
 
+- Advanced productivity trend analysis
 - Optional intelligent distraction detection
-- Advanced productivity recommendations
+- Calendar integration
 - Study reminders and notifications
-- Long-term productivity reports
+- Exportable productivity reports
 - Cloud deployment
 - Dedicated mobile application
 
-## Conclusion
-
-FocusLens demonstrates how Human-Computer Interaction
-principles can be applied to develop a practical,
-interactive and student-friendly productivity application.
-
-It combines study management, distraction awareness and
-visual feedback to encourage better study habits.
-
 ## Developer
 
-Kushmitha
-B.Tech
-Amity University Bengaluru
+**Kushmitha Kondapalli**
 
-Academic Project - Human-Computer Interaction
+B.Tech | Amity University Bengaluru
 
+Academic Project — Human-Computer Interaction
+
+[GitHub Profile](https://github.com/Kushmitha06)
+
+---
+
+<div align="center">
+
+**Progress, not perfection.**
+
+Small steps create powerful habits.
+
+Built with a focus on usability and meaningful interaction.
+
+</div>
